@@ -1,6 +1,7 @@
 ---
 name: leitstern
-description: "Thinking partner that works out where something should go before anyone plans how to get there. Use when the user has a goal (a new feature, deeper modules, easier maintenance, a better process) and a current setup that may not fit it, and wants to agree on the target shape. Triggers: 'where should this go', 'what should this become', 'what's the desired state', 'step back', 'big picture', 'leitstern'. Maps today's structure, shows the gap, proposes really different targets, spars until the user picks one to take forward, and writes it down as a draft. Not for implementing, planning MRs, or quick how-to questions."
+description: "Step back with a thinking partner: map today's structure, see the gap to your goal, compare really different targets, and leave with a target draft."
+disable-model-invocation: true
 ---
 
 # Leitstern
