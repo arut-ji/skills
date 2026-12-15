@@ -1,13 +1,14 @@
 ---
 name: leitstern
-description: "Thinking partner that works out where something should go before anyone plans how to get there. Use when the user has a goal (a new feature, deeper modules, easier maintenance, a better process) and a current setup that may not fit it, and wants to agree on the target shape. Triggers: 'where should this go', 'what should this become', 'what's the desired state', 'step back', 'big picture', 'leitstern'. Maps today's structure, shows the gap, proposes really different targets, spars until one is agreed, and writes it down. Not for implementing, planning MRs, or quick how-to questions."
+description: "Thinking partner that works out where something should go before anyone plans how to get there. Use when the user has a goal (a new feature, deeper modules, easier maintenance, a better process) and a current setup that may not fit it, and wants to agree on the target shape. Triggers: 'where should this go', 'what should this become', 'what's the desired state', 'step back', 'big picture', 'leitstern'. Maps today's structure, shows the gap, proposes really different targets, spars until the user picks one to take forward, and writes it down as a draft. Not for implementing, planning MRs, or quick how-to questions."
 ---
 
 # Leitstern
 
-Help the user agree on where something should end up. The output is one agreed
-target, written down in a few lines. Then stop. Planning the route (MRs,
-refactor order, signposts for other agents) is a separate job.
+Help the user work out where something should end up. The output is a target
+draft: the user's current best picture, written down in a few lines. It is not a
+commitment. It feeds whatever comes next: a code change, a design doc to align
+with the team, or planning the route. Then stop.
 
 ## How to think
 
@@ -31,9 +32,10 @@ refactor order, signposts for other agents) is a separate job.
 4. **Propose 2–3 really different targets,** not tidier versions of today. For each:
    what it wins, what it costs, what it assumes. Keep "stay as is" as a baseline
    when it's a real option.
-5. **Spar until one is agreed.** See the rules below.
-6. **Write the target down** (format at the end), then stop. Offer to hand it to
-   planning; don't start planning.
+5. **Spar until the user picks one to take forward.** See the rules below.
+6. **Write the target draft down** (format at the end), then stop. Offer the next
+   step without assuming one: make the code change, turn it into a doc for the
+   team, or plan the route.
 
 ## Sparring rules
 
@@ -45,7 +47,7 @@ refactor order, signposts for other agents) is a separate job.
   the user said. Without evidence, ask instead of pushing.
 - **Disagree in one line,** then say which part of the goal or context makes you
   think so. The user decides.
-- **Record each agreement in one line as it happens,** so nothing is asked twice.
+- **Record each point settled in one line as it happens,** so nothing is asked twice.
 - **Watch for drift.** If the talk slides into details or side features, sum up
   what's agreed and return to the target.
 
@@ -80,15 +82,16 @@ kind of problem. Add a new lens only after using the skill in that area.
 - Check the arrows mechanically (grep imports and calls) instead of trusting
   folder names.
 
-## The written target
+## The target draft
 
 ```
 Goal:       one line
 Target:     one paragraph, plus a small diagram
 Why here:   what about this goal and context makes it the best fit
 Gives up:   what this target leaves out or makes harder
-Reopen if:  the change in goal or context that would make us revisit it
+Open questions: what to check with the team or prove in code
 ```
 
-Ask the user where to save it. In a repo, prefer the files agents already read
-(`CONTEXT.md`, `AGENTS.md`, `docs/adr/`) over a new document.
+By default keep it in the chat, or in a draft file the user names. Write it into
+files other agents follow (`CONTEXT.md`, `AGENTS.md`, `docs/adr/`) only when the
+user says the target is decided: those files turn a draft into a rule.
